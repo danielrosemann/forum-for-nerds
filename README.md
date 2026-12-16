@@ -206,8 +206,11 @@ Separate repos, separate domains, deliberately untouched:
 
 In order, each a committable unit:
 
-1. **Boot the base.** Scaffold from #1 installs, `prisma db push` creates
-   SQLite, seed script inserts demo content, app renders.
+1. **Boot the base.** ✅ Built: minimal app renders a board index from
+   the database, seed inserts demo content (idempotent). Install,
+   typecheck and `next build` verified; `db push`/seed/rendering with
+   data still need a first run on a machine that can download Prisma
+   engines — see [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md).
 2. **Forum core.** Categories, threads (pin/lock/trending), nested comments,
    votes with uniqueness enforced.
 3. **Blog.** Workflow states, slugs, Markdown/MDX rendering, featured posts.

@@ -1,0 +1,38 @@
+/* Board-index look: dense rows, slate blue, no card kit. A nod to the
+   classic forum software this repo's predecessors kept reimplementing. */
+:root {
+  --ink: #1c2733;
+  --paper: #eef1f5;
+  --row: #ffffff;
+  --row-alt: #e3e9f1;
+  --accent: #2f5d8a;
+  --muted: #5a6b7c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 Verdana, Geneva, system-ui, sans-serif;
+}
+.board { max-width: 880px; margin: 0 auto; padding: 32px 16px 64px; }
+.masthead h1 { margin: 0; font-size: 34px; letter-spacing: -0.5px; color: var(--accent); }
+.masthead p { margin: 4px 0; }
+.stats { color: var(--muted); font-size: 13px; }
+h2 {
+  margin: 32px 0 0;
+  padding: 8px 12px;
+  font-size: 15px;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 6px 6px 0 0;
+}
+ul { list-style: none; margin: 0; padding: 0; border: 1px solid #c4d0dd; border-top: 0; }
+li {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 10px 12px; background: var(--row);
+}
+li:nth-child(even) { background: var(--row-alt); }
+.count, .thread-meta { color: var(--muted); font-size: 13px; }
+.thread-title { font-weight: bold; }
+code { background: var(--row-alt); padding: 1px 5px; border-radius: 3px; }
