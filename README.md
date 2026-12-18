@@ -252,3 +252,33 @@ Two legacy `LICENSE` files (MIT, 2024) still sit inside the legacy folders
 and are untouched. The `nextjs-blog` reference was removed on 2026-10-24:
 it pointed at a third-party repository, was added by accident, contributed
 no files to this tree, and is therefore not covered by this license.
+
+## 5-minute quickstart
+
+```bash
+git clone https://github.com/danielrosemann/forum-for-nerds.git
+cd forum-for-nerds
+cp .env.example .env
+npm install
+npx prisma db push
+npm run dev
+```
+Open http://localhost:3000 — board index with seeded categories.
+
+## Supported tools and platforms
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+## Resources
+
+- [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
+- [Cheat sheet](cheat-sheet.md)
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=danielrosemann/forum-for-nerds&type=Date)](https://star-history.com/#danielrosemann/forum-for-nerds&Date)
