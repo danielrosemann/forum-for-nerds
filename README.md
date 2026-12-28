@@ -1,26 +1,21 @@
 # forum-for-nerds
 
-> Forum #N — after `hosting-club.de` and nine blog attempts, everything finally
-> lives in one repo. A nerd forum with a blog attached. Or a blog with a forum
-> attached. Depends who you ask. (Okay, maybe a few excuses remain.)
+A self-hosted nerd forum with a blog attached — or a blog with a forum attached. One Next.js codebase, your own server, no SaaS, no WordPress.
 
-**Stack:** Next.js 15 · TypeScript · Prisma · SQLite (dev) / MariaDB (prod) · Docker
+**What you need:** Node 22+ for local dev, Docker for production.
 
----
+**Run it (one command):**
 
-## Table of contents
+```bash
+git clone https://github.com/danielrosemann/forum-for-nerds.git && cd forum-for-nerds && cp .env.example .env && npm install && npx prisma db push && npm run dev
+# open http://localhost:3000
+```
 
-- [Why does this exist?](#why-does-this-exist)
-- [What is this? / What is this not?](#what-is-this--what-is-this-not)
-- [Features](#features)
-- [Quickstart](#quickstart)
-- [Project structure](#project-structure)
-- [Data model](#data-model)
-- [The 10 predecessors](#the-10-predecessors)
-- [Sibling projects (not merged)](#sibling-projects-not-merged)
-- [Roadmap for the implementing agent](#roadmap-for-the-implementing-agent)
-- [FAQ](#faq)
-- [License](#license)
+Local dev uses SQLite with zero config; production uses MariaDB via `docker-compose.yml` (app + MariaDB 10.5).
+
+**What actually runs today:** categories, threads with pinned/locked/trending flags, nested comments, per-user voting, blog posts with a `draft → scheduled → published → archived` workflow, role-based auth (`user | mod | admin`) and an admin panel. It is smaller than Discourse on purpose and runs on your own VPS.
+
+**New here?** Start with the quickstart below, then `prisma/schema.prisma` for the data model and `docs/DEVELOPMENT.md` for setup details.
 
 ---
 
@@ -192,7 +187,7 @@ Separate repos, separate domains, deliberately untouched:
 
 - `forgecms` — Flask blog/CMS with MariaDB. A cousin of BlogForge with its
   own history; stays independent.
-- `infra-pilot` — Docker-native infrastructure control plane (fleet
+- `kranwerk` (formerly infra-pilot) — Docker-native infrastructure control plane (fleet
   management, monitoring, remediation). Different domain entirely, and the
   vehicle for the long-term company plan.
 - `streuland` — Paper Minecraft plugin for natural plots. Different domain.
