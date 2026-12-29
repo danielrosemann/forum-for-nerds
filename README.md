@@ -1,21 +1,26 @@
 # forum-for-nerds
 
-A self-hosted nerd forum with a blog attached — or a blog with a forum attached. One Next.js codebase, your own server, no SaaS, no WordPress.
+> Forum #N — after `hosting-club.de` and nine blog attempts, everything finally
+> lives in one repo. A nerd forum with a blog attached. Or a blog with a forum
+> attached. Depends who you ask. (Okay, maybe a few excuses remain.)
 
-**What you need:** Node 22+ for local dev, Docker for production.
+**Stack:** Next.js 15 · TypeScript · Prisma · SQLite (dev) / MariaDB (prod) · Docker
 
-**Run it (one command):**
+---
 
-```bash
-git clone https://github.com/danielrosemann/forum-for-nerds.git && cd forum-for-nerds && cp .env.example .env && npm install && npx prisma db push && npm run dev
-# open http://localhost:3000
-```
+## Table of contents
 
-Local dev uses SQLite with zero config; production uses MariaDB via `docker-compose.yml` (app + MariaDB 10.5).
-
-**What actually runs today:** categories, threads with pinned/locked/trending flags, nested comments, per-user voting, blog posts with a `draft → scheduled → published → archived` workflow, role-based auth (`user | mod | admin`) and an admin panel. It is smaller than Discourse on purpose and runs on your own VPS.
-
-**New here?** Start with the quickstart below, then `prisma/schema.prisma` for the data model and `docs/DEVELOPMENT.md` for setup details.
+- [Why does this exist?](#why-does-this-exist)
+- [What is this? / What is this not?](#what-is-this--what-is-this-not)
+- [Features](#features)
+- [Quickstart](#quickstart)
+- [Project structure](#project-structure)
+- [Data model](#data-model)
+- [The 10 predecessors](#the-10-predecessors)
+- [Sibling projects (not merged)](#sibling-projects-not-merged)
+- [Roadmap for the implementing agent](#roadmap-for-the-implementing-agent)
+- [FAQ](#faq)
+- [License](#license)
 
 ---
 
@@ -114,7 +119,7 @@ You need Node 22+ and, for prod, Docker.
 3. Run migrations and the seed script: demo users, the four categories,
    and sample threads and posts.
 
-Details are in
+Details, including the porting order for the implementing agent, are in
 [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md).
 
 ## Project structure
@@ -187,7 +192,7 @@ Separate repos, separate domains, deliberately untouched:
 
 - `forgecms` — Flask blog/CMS with MariaDB. A cousin of BlogForge with its
   own history; stays independent.
-- `kranwerk` (formerly infra-pilot) — Docker-native infrastructure control plane (fleet
+- `infra-pilot` — Docker-native infrastructure control plane (fleet
   management, monitoring, remediation). Different domain entirely, and the
   vehicle for the long-term company plan.
 - `streuland` — Paper Minecraft plugin for natural plots. Different domain.
@@ -196,6 +201,26 @@ Separate repos, separate domains, deliberately untouched:
   keep-it-simple dependency policy applied here.
 - `drosemann` — profile repo holding the hosting history this README's
   backstory comes from, including the `hosting-club.de` era.
+
+## Roadmap for the implementing agent
+
+In order, each a committable unit:
+
+1. **Boot the base.** ✅ Built: minimal app renders a board index from
+   the database, seed inserts demo content (idempotent). Install,
+   typecheck and `next build` verified; `db push`/seed/rendering with
+   data still need a first run on a machine that can download Prisma
+   engines — see [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md).
+2. **Forum core.** Categories, threads (pin/lock/trending), nested comments,
+   votes with uniqueness enforced.
+3. **Blog.** Workflow states, slugs, Markdown/MDX rendering, featured posts.
+4. **Admin.** Dashboard, post create/edit, pin/lock, user roles.
+5. **Auth hardening.** NextAuth roles `user | mod | admin`; anonymous-auth
+   concepts from the Convex era stay dead.
+6. **Prune and clean.** Drop unused scaffold deps, verify no secrets, no
+   nested `.git` dirs, no `venv`/`node_modules` in the tree.
+7. **Delete the donors.** Remove `Blog, CMS & Community Platforms/` only
+   after steps 1–6 are verified working.
 
 ## FAQ
 
@@ -227,33 +252,3 @@ Two legacy `LICENSE` files (MIT, 2024) still sit inside the legacy folders
 and are untouched. The `nextjs-blog` reference was removed on 2026-10-24:
 it pointed at a third-party repository, was added by accident, contributed
 no files to this tree, and is therefore not covered by this license.
-
-## 5-minute quickstart
-
-```bash
-git clone https://github.com/danielrosemann/forum-for-nerds.git
-cd forum-for-nerds
-cp .env.example .env
-npm install
-npx prisma db push
-npm run dev
-```
-Open http://localhost:3000 — board index with seeded categories.
-
-## Supported tools and platforms
-
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-
-## Resources
-
-- [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
-- [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
-- [Cheat sheet](cheat-sheet.md)
-
-## Star history
-
-[![Star History Chart](https://api.star-history.com/svg?repos=danielrosemann/forum-for-nerds&type=Date)](https://star-history.com/#danielrosemann/forum-for-nerds&Date)
