@@ -2,22 +2,28 @@ services:
   app:
     build: .
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     env_file: .env
     environment:
-      DATABASE_URL: ${DATABASE_URL:-file:./dev.db}
+      DATABASE_URL: mysql://forum:${DB_PASSWORD:?DB_PASSWORD must be set}@mariadb:3306/forum_for_nerds
     depends_on:
-      - mariadb
+      mariadb:
+        condition: service_healthy
   mariadb:
     image: mariadb:10.5
     restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-change-me}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD must be set}
       MARIADB_DATABASE: forum_for_nerds
       MARIADB_USER: forum
-      MARIADB_PASSWORD: ${MARIADB_PASSWORD:-change-me}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set}
     volumes:
       - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
 volumes:
   mariadb-data:
