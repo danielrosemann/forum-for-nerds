@@ -252,3 +252,8 @@ Two legacy `LICENSE` files (MIT, 2024) still sit inside the legacy folders
 and are untouched. The `nextjs-blog` reference was removed on 2026-10-24:
 it pointed at a third-party repository, was added by accident, contributed
 no files to this tree, and is therefore not covered by this license.
+
+---
+
+Built by Daniel Rosemann near Frankfurt. Issues and PRs welcome.
+Voluntary support only, no SLAs. — Daniel
